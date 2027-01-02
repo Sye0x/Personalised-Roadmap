@@ -1,0 +1,209 @@
+.planner {
+  @apply [min-width:0];
+  @apply [width:100%];
+}
+.journal {
+  background: linear-gradient(120deg, #fffef8, #fffbef);
+}
+.dayStrip {
+  @apply grid;
+  @apply [grid-template-columns:repeat(7,_minmax(0,_1fr))];
+  @apply [gap:8px];
+  @apply [margin:16px_0_19px];
+}
+.dayStrip button {
+  @apply flex-col;
+  @apply [gap:4px];
+  @apply [padding:9px_0_6px];
+  border: 1px solid #dbd6c7;
+  @apply [border-radius:10px];
+  background: #fcf9f1;
+  color: #233f53;
+}
+.dayStrip button:hover {
+  border-color: #758596;
+  background: #f5ecda;
+}
+.dayStrip button[aria-current="date"] {
+  border-color: #ba6c31;
+}
+.dayStrip button[aria-pressed="true"] {
+  color: white;
+  background: #1c405b;
+  border-color: #1c405b;
+  box-shadow: 0 2px 0 #102b3c;
+}
+.dayStrip span {
+  @apply [font-size:13px];
+}
+.dayStrip b {
+  @apply [font-size:19px];
+  @apply [letter-spacing:-0.04em];
+}
+.dayStrip svg {
+  @apply [height:13px];
+  color: #2a744e;
+  stroke-width: 3;
+}
+.dayStrip button[aria-pressed="true"] svg {
+  color: #b2ecbf;
+}
+.dayStrip i {
+  @apply [width:6px];
+  @apply [height:6px];
+  @apply [border-radius:100%];
+  @apply [margin:3px_0_4px];
+}
+.dayStrip .over {
+  background: #c05d31;
+}
+.dayStrip .pending {
+  background: #88a1b3;
+}
+.dayStrip [aria-pressed="true"] i:not(.over):not(.pending) {
+  background: none;
+}
+.dayStrip [aria-pressed="true"] .pending,
+.dayStrip [aria-pressed="true"] .over {
+  background: #ffc270;
+}
+.dailyTotal,
+.allDone,
+.overCount {
+  @apply flex;
+  @apply items-center;
+  @apply [font-size:14px];
+  @apply [gap:7px];
+}
+.dailyTotal {
+  @apply justify-between;
+}
+.journal .bar {
+  @apply [height:7px];
+  @apply [margin:9px_0_15px];
+}
+.journal .bar div {
+  background: #468369;
+}
+.allDone {
+  color: #2b654c;
+  @apply font-semibold;
+  @apply [padding-top:10px];
+  border-top: 1px dashed #d9d1b9;
+}
+.overCount,
+.carry {
+  color: #904116;
+  background: #fbe8d5;
+  @apply font-semibold;
+  @apply [border-radius:7px];
+  @apply [padding:6px_9px];
+  @apply [font-size:13px];
+}
+.carry:hover {
+  background: #f7d5b4;
+  color: #622e13;
+}
+.overCount {
+  @apply [border-radius:20px];
+}
+.missed .lateDate {
+  color: #994920;
+  @apply font-semibold;
+}
+.missed .flex:first-child {
+  @apply [margin-bottom:12px];
+}
+.missed p,
+.journal p {
+  @apply [margin:10px_0_0];
+  @apply [font-size:15px];
+}
+.planner .row small {
+  @apply flex-wrap;
+}
+.planner .weekly .row:last-child {
+  @apply [padding-bottom:0];
+}
+@media (max-width: 850px) {
+  :where(.app-shell) .grid .planner {
+    @apply contents;
+  }
+  :where(.app-shell) .grid .planner .journal {
+    @apply [order:-2];
+  }
+  :where(.app-shell) .grid .planner .missed {
+    @apply [order:-1];
+  }
+  :where(.app-shell) .grid .focusCard {
+    @apply [order:0];
+  }
+  :where(.app-shell) .grid .planner > .weekly:not(.journal):not(.missed) {
+    @apply [order:1];
+  }
+  :where(.app-shell) .grid aside > section:not(.focusCard) {
+    @apply [order:2];
+  }
+}
+@media (max-width: 560px) {
+  .dayStrip {
+    @apply [gap:4px];
+  }
+  .dayStrip button {
+    @apply [border-radius:7px];
+  }
+  .dayStrip span {
+    @apply [font-size:12px];
+  }
+  .dayStrip b {
+    @apply [font-size:16px];
+  }
+  .planner .primary {
+    @apply [padding:8px_9px];
+    @apply [font-size:13px];
+    @apply [gap:4px];
+  }
+  .planner h2 {
+    @apply [font-size:21px];
+  }
+  .planner .row {
+    @apply flex-nowrap;
+  }
+  .planner .row .grow {
+    @apply [flex:1];
+  }
+  .planner .row small {
+    @apply [gap:3px];
+  }
+  .missed .row {
+    @apply grid;
+    @apply [grid-template-columns:21px_1fr_29px_22px];
+    @apply items-start;
+  }
+  .missed .row .carry {
+    grid-column: 2;
+    justify-self: start;
+    @apply [font-size:13px];
+  }
+  .missed .row .pick {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .missed .row .icon:last-child {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .missed .row .check {
+    @apply [margin-top:1px];
+  }
+  .planner .weekly .row .name {
+    @apply block;
+    @apply [width:100%];
+    overflow-wrap: anywhere;
+  }
+  .overCount {
+    @apply [font-size:12px];
+    @apply [gap:4px];
+    @apply [padding:5px_7px];
+  }
+}

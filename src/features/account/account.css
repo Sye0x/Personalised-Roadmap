@@ -1,0 +1,81 @@
+.account-screen {
+  min-height: 100dvh;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.account-card {
+  width: min(100%, 460px);
+  padding: 28px;
+  border: 1px solid #9994;
+  border-radius: 18px;
+  background: var(--paper, #fff);
+  box-shadow: 0 10px 40px #0001;
+  display: grid;
+  gap: 14px;
+}
+.account-wide {
+  width: min(100%, 760px);
+}
+.account-card h1,
+.account-card h2,
+.account-card p {
+  margin: 0;
+}
+.account-card form,
+.account-card label {
+  display: grid;
+  gap: 8px;
+}
+.account-card form {
+  gap: 14px;
+}
+.account-card input:not([type="file"]) {
+  width: 100%;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #9997;
+  border-radius: 8px;
+}
+.account-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.account-list {
+  display: grid;
+  gap: 8px;
+}
+.account-list button {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  text-align: left;
+  gap: 4px;
+  padding: 14px;
+}
+.account-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 20px;
+  border-bottom: 1px solid #9995;
+  font-size: 13px;
+}
+.account-warning {
+  padding: 10px 20px;
+  background: #fff3cd;
+  color: #624600;
+}
+.account-file {
+  cursor: pointer;
+  padding: 10px;
+  border: 1px solid #9996;
+  border-radius: 8px;
+}

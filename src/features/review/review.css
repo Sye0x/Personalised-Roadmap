@@ -1,0 +1,140 @@
+nav .user {
+  @apply [gap:12px];
+}
+nav .exportButton {
+  @apply [padding:9px_12px];
+  @apply [gap:7px];
+  background: #fffdf7;
+  border-color: #c8beac;
+}
+nav .exportButton svg {
+  @apply [width:17px];
+  @apply [height:17px];
+}
+@media (min-width: 851px) and (max-width: 1170px) {
+  nav .tabs {
+    @apply [gap:15px];
+  }
+  nav .tabs button {
+    @apply [font-size:14px];
+  }
+}
+@media (min-width: 851px) and (max-width: 1030px) {
+  nav .tabs svg {
+    @apply hidden;
+  }
+}
+@media (max-width: 450px) {
+  nav .user {
+    @apply [gap:7px];
+  }
+  nav .exportButton {
+    @apply [padding:8px_10px];
+  }
+  nav .brand {
+    @apply [font-size:25px];
+  }
+  nav .brand svg {
+    @apply [width:28px];
+  }
+}
+.reviewDialog {
+  @apply [width:min(635px,_95vw)];
+  @apply [max-height:92dvh];
+  overscroll-behavior: contain;
+}
+.reviewDialog .inside {
+  @apply [padding:24px_28px];
+}
+.reviewDialog .review > p {
+  @apply [margin:9px_0_18px];
+  @apply [line-height:1.45];
+}
+.review label > span {
+  @apply [font-size:13px];
+  color: #636b70;
+  @apply [font-weight:450];
+}
+.review textarea {
+  resize: vertical;
+  @apply [line-height:1.48];
+  @apply [margin-bottom:12px];
+  @apply [letter-spacing:0];
+  border-color: var(--line);
+  @apply [font-size:15px];
+}
+.review #handoff {
+  color: #253951;
+  font:
+    14px/1.55 ui-monospace,
+    monospace;
+  background: #f8f5ec;
+  @apply [min-height:140px];
+  @apply [max-height:36vh];
+  @apply overflow-auto;
+}
+.review .include {
+  @apply flex;
+  @apply items-center;
+  @apply [gap:8px];
+  @apply font-medium;
+  @apply [margin:0_0_20px];
+  @apply cursor-pointer;
+}
+.review .include input[type="checkbox"] {
+  @apply [width:17px];
+  @apply [height:17px];
+  accent-color: #1c405b;
+  @apply [padding:0];
+  @apply [margin:0];
+  @apply [flex-shrink:0];
+}
+.review .reviewActions {
+  @apply [margin:18px_0_10px];
+}
+.reviewActions button {
+  @apply [flex:1];
+  @apply [min-height:42px];
+  @apply [padding:10px];
+}
+.review [role="status"] {
+  @apply [font-size:14px];
+  color: #236147;
+}
+.backupRow {
+  @apply flex;
+  @apply items-center;
+  @apply [gap:16px];
+  @apply [margin-top:20px];
+  border-top: 1px dashed var(--line);
+  @apply [padding-top:17px];
+}
+.backupRow strong {
+  @apply [font-size:15px];
+}
+.backupRow small {
+  @apply [margin-top:4px];
+}
+@media (max-width: 520px) {
+  .reviewDialog .inside {
+    @apply [padding:18px_15px];
+  }
+  .reviewActions {
+    @apply flex-col;
+  }
+  .reviewActions button {
+    @apply [width:100%];
+  }
+  .review textarea {
+    @apply [font-size:16px];
+  }
+  .reviewDialog h2 {
+    @apply [font-size:21px];
+  }
+  .backupRow button {
+    @apply [padding:10px];
+  }
+  .review #handoff {
+    @apply [max-height:22vh];
+  }
+}

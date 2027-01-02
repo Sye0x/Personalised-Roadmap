@@ -1,0 +1,12 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./global.css";
+@import "../features/focus/focus.css";
+@import "../features/planner/daily.css";
+@import "../features/review/review.css";
+@import "../features/learning/learning.css";
+@import "../features/skills/tree.css";
+@import "./dark-palette.css";
+@import "./theme.css";
+@import "../features/journey/journey.css";
+@import "./trail.css";

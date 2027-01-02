@@ -1,0 +1,205 @@
+.focusCard {
+  scroll-margin-top: 20px;
+  background: linear-gradient(110deg, #fffef7, #faf3de);
+}
+.focusCard h2 {
+  @apply flex;
+  @apply [gap:9px];
+  @apply items-center;
+}
+.focusCard h2 svg {
+  color: #bc5829;
+  @apply [width:23px];
+}
+.focusCard > select {
+  @apply [width:100%];
+  @apply [margin:18px_0_12px];
+  background-color: #fffef9;
+  border-color: #cac6b8;
+  text-overflow: ellipsis;
+  @apply [font-size:15px];
+}
+.digital {
+  @apply text-center;
+  @apply [font-size:clamp(40px,_4vw,_51px)];
+  @apply [letter-spacing:-0.055em];
+  @apply [font-weight:670];
+  @apply [line-height:1.2];
+  font-variant-numeric: tabular-nums;
+  @apply [margin:16px_0_12px];
+}
+.timeLine {
+  @apply [height:6px];
+  @apply [border-radius:5px];
+  background: #e4dfcf;
+  @apply [margin-bottom:18px];
+  @apply overflow-hidden;
+}
+.timeLine div {
+  @apply [height:100%];
+  background: #d97235;
+}
+.controls,
+.presets,
+.focusStats,
+.presets form {
+  @apply flex;
+  @apply items-center;
+  @apply [gap:7px];
+}
+.controls button {
+  @apply [flex:1];
+  @apply [padding:10px_8px];
+}
+.controls button[aria-label] {
+  @apply [flex:none];
+  @apply [padding:10px];
+}
+button:disabled {
+  @apply cursor-default;
+  @apply [opacity:0.55];
+}
+.presets {
+  @apply justify-center;
+  @apply flex-wrap;
+}
+.presets > button,
+.presets form {
+  border: 1px solid #d8d2c2;
+  @apply [border-radius:8px];
+  @apply [font-size:14px];
+  @apply [padding:6px_10px];
+  @apply [height:34px];
+}
+.presets .chosen {
+  background: #ffe8c3;
+  border-color: #dfb171;
+  color: #7e4119;
+}
+.presets form {
+  @apply [padding:2px_6px];
+  background: #fffdf7;
+}
+.presets input:not([hidden]) {
+  background: none;
+  @apply [margin:0];
+  border: none;
+  @apply [padding:2px];
+  @apply [font-size:14px];
+  @apply [width:56px];
+}
+.focusStats {
+  @apply justify-between;
+  @apply flex-wrap;
+  @apply [font-size:14px];
+  color: #535e66;
+  border-top: 1px dashed #cfc8b4;
+  @apply [margin-top:20px];
+  @apply [padding-top:15px];
+}
+.focusStats b {
+  color: #1a3046;
+  @apply [margin-left:4px];
+}
+.focusDialog {
+  @apply [width:min(570px,_94vw)];
+}
+.focusDialog .row {
+  overflow-wrap: anywhere;
+}
+.focusDialog .focusStats {
+  @apply [margin-bottom:18px];
+}
+.quiet {
+  @apply text-center;
+  @apply [padding:32px_8px_15px];
+}
+.quiet .digital {
+  @apply [font-size:clamp(42px,_10vw,_90px)];
+  @apply [margin:30px_0];
+}
+.row.picked {
+  background: #faeed4;
+  @apply [border-radius:8px];
+  @apply [padding-inline:8px];
+}
+.pick {
+  color: #27516e;
+  background: #eff1ec;
+  border: 1px solid #cdd6cf;
+}
+.picked .pick {
+  color: #994315;
+  background: #ffe3b9;
+  border-color: #dbafa0;
+}
+.focusReturn {
+  @apply fixed;
+  @apply [z-index:3];
+  @apply [bottom:18px];
+  @apply [right:18px];
+  @apply [border-radius:30px];
+  @apply [padding:12px_18px];
+  background: #1c405b;
+  color: white;
+  box-shadow: 0 3px 10px #13263e33;
+}
+.focusReturn:hover {
+  color: #f9ddb3;
+}
+@media (max-width: 850px) {
+  :where(.app-shell) .grid {
+    @apply flex;
+    @apply flex-col;
+  }
+  :where(.app-shell) .grid aside {
+    @apply contents;
+  }
+  :where(.app-shell) .grid section {
+    @apply [width:100%];
+  }
+  .focusCard {
+    @apply [order:-1];
+  }
+}
+@media (max-width: 560px), (min-width: 851px) and (max-width: 1010px) {
+  .weekly .row {
+    @apply [gap:7px];
+    @apply flex-wrap;
+  }
+  .weekly .tag {
+    @apply [font-size:12px];
+    @apply [padding:4px];
+  }
+  .weekly .row .grow {
+    @apply [flex-basis:45%];
+  }
+  .weekly .row small {
+    @apply flex-wrap;
+  }
+  .weekly .pick {
+    @apply [width:27px];
+  }
+  .focusCard h2 {
+    @apply [font-size:21px];
+  }
+}
+.focusCard {
+  align-self: start;
+  @apply [min-width:0];
+}
+@media (max-width: 850px) {
+  :where(.app-shell) .grid {
+    @apply flex;
+    @apply flex-col;
+  }
+  :where(.app-shell) .grid aside {
+    @apply contents;
+  }
+  :where(.app-shell) .grid section {
+    @apply [width:100%];
+  }
+  .focusCard {
+    @apply [order:-1];
+  }
+}

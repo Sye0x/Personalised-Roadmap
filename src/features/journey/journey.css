@@ -1,0 +1,6 @@
+.monthActions {
+  margin: 12px 0 6px;
+}
+.app-shell :is(.journal, .pace, .missed, .weekGuide, .nextStep) {
+  scroll-margin-top: 16px;
+}

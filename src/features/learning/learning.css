@@ -1,0 +1,314 @@
+@media (min-width: 851px) {
+  nav .tabs {
+    @apply [gap:clamp(10px,_1.35vw,_19px)];
+  }
+  nav .tabs button {
+    @apply [font-size:14px];
+  }
+}
+@media (min-width: 851px) and (max-width: 1130px) {
+  nav .tabs svg {
+    @apply hidden;
+  }
+  nav .tabs {
+    @apply [gap:11px];
+  }
+  nav .user {
+    @apply [gap:7px];
+  }
+}
+@media (max-width: 650px) {
+  nav .tabs {
+    overflow-x: auto;
+    @apply justify-between;
+    @apply [gap:12px];
+  }
+  nav .tabs button {
+    @apply [flex-shrink:0];
+  }
+}
+.skills {
+  @apply grid;
+  @apply [grid-template-columns:minmax(255px,_0.83fr)_minmax(0,_2fr)];
+  @apply items-start;
+  @apply [gap:20px];
+}
+.skills .skillNav {
+  @apply [padding:19px_15px];
+}
+.skillNav > :where(.app-shell) .flex {
+  @apply [margin:0_4px_14px];
+}
+.skillNav .outline {
+  @apply [padding:8px];
+}
+.skillList {
+  @apply [max-height:72vh];
+  @apply overflow-auto;
+}
+.skillList button {
+  @apply flex;
+  @apply [width:100%];
+  @apply [padding:13px_10px];
+  @apply text-left;
+  @apply justify-between;
+  @apply [border-radius:9px];
+  color: var(--ink);
+}
+.skillList span,
+.selfChecks strong,
+.journalBody p,
+.challengeNav strong {
+  overflow-wrap: anywhere;
+}
+.skillList button:hover,
+.confidence button:hover {
+  background: #f2efe4;
+}
+.skillList button[aria-pressed="true"] {
+  background: #f6e5c4;
+  color: #6d421e;
+}
+.skillList small {
+  @apply [flex-shrink:0];
+}
+.newSkill input:not([hidden]) {
+  @apply [min-width:0];
+  @apply [margin:0];
+}
+.mobileSkills {
+  @apply hidden;
+}
+.selfChecks {
+  @apply [margin:17px_0];
+  @apply [padding:17px_18px];
+  @apply [border-radius:10px];
+  background: #f6f4eb;
+  border: 1px solid #e0d9c6;
+}
+.selfChecks label {
+  @apply flex;
+  @apply items-center;
+  @apply [gap:10px];
+  @apply [padding:7px_0];
+  @apply cursor-pointer;
+  @apply [line-height:1.5];
+  @apply [font-weight:480];
+}
+.selfChecks input[type="checkbox"] {
+  @apply [flex:none];
+  accent-color: #29644e;
+  @apply [width:18px];
+  @apply [height:18px];
+  @apply [margin:0];
+}
+.checkMeter,
+.confidence {
+  @apply grid;
+  @apply [grid-template-columns:repeat(5,_minmax(0,_1fr))];
+  @apply [gap:6px];
+  @apply [margin:13px_0];
+}
+.checkMeter i {
+  @apply [height:7px];
+  @apply [border-radius:4px];
+  background: #dbd7ca;
+}
+.checkMeter .filled {
+  background: #428268;
+}
+.confidence {
+  @apply [margin-bottom:21px];
+}
+.confidence button {
+  @apply flex;
+  @apply flex-col;
+  border: 1px solid #cbc6b8;
+  @apply [padding:12px_2px];
+  @apply [border-radius:9px];
+}
+.confidence button b {
+  @apply [font-size:19px];
+}
+.confidence span {
+  @apply [font-size:13px];
+}
+.confidence [aria-pressed="true"] {
+  background: #1d405a;
+  color: white;
+}
+.journalBody {
+  @apply [min-width:0];
+}
+.journalBody .primary {
+  @apply [flex-shrink:0];
+}
+.journalBody small,
+.pace small,
+.sharingHint {
+  @apply [line-height:1.5];
+}
+.journalBody article {
+  @apply [padding-top:15px];
+  border-top: 1px dashed #d3cbb9;
+}
+.journalBody article p {
+  white-space: pre-wrap;
+  color: #253751;
+}
+.pace {
+  background: linear-gradient(155deg, #fff9e9, #fffdf7 47%);
+  border-color: #d2bc90;
+}
+.pace p,
+.criteria p {
+  @apply [font-size:15px];
+  @apply [line-height:1.55];
+  @apply [margin:8px_0_14px];
+}
+.pace > :where(.app-shell) .flex:first-child > svg {
+  color: #9f5529;
+}
+.paths button {
+  @apply [flex:1];
+  @apply [padding:10px_3px];
+  @apply [gap:6px];
+}
+.paths {
+  border-top: 1px dashed #dccdae;
+  @apply [padding-top:14px];
+}
+.challengeNav {
+  @apply [margin:14px_0_10px];
+}
+.criteria {
+  @apply [padding:16px];
+  border: 1px solid #ddd5c4;
+  background: #fffefa;
+  @apply [border-radius:12px];
+}
+.criteria h3 {
+  @apply [margin:7px_0_12px];
+}
+.criteria strong {
+  color: #1a3046;
+}
+.paceFooter {
+  border-top: 1px dashed #d9ccaf;
+  @apply [padding-top:14px];
+  @apply [margin-top:17px];
+}
+.studyLinks {
+  @apply flex;
+  @apply [gap:9px];
+  @apply flex-wrap;
+  @apply [margin-bottom:16px];
+}
+.readLink {
+  @apply inline-flex;
+  @apply [gap:6px];
+  @apply items-center;
+  @apply [font-size:14px];
+  @apply font-semibold;
+}
+.future {
+  border-top: 1px dashed #dcd4c2;
+  @apply [padding:11px_0];
+  @apply [line-height:1.45];
+  @apply [font-size:15px];
+}
+.future .grow {
+  overflow-wrap: anywhere;
+}
+.bonusLabel {
+  color: #8a4716;
+}
+.earlyList {
+  border-top: 1px dashed #d0c9b8;
+  @apply [padding:13px_0];
+}
+.bonusInfo {
+  @apply [padding:8px_0_0];
+  border: none;
+}
+.bonusInfo summary {
+  @apply [font-size:14px];
+  color: #265678;
+}
+.bonusInfo[open] summary {
+  @apply [margin-bottom:8px];
+}
+.sharingHint {
+  @apply [margin:-7px_0_14px];
+}
+@media (max-width: 850px) {
+  .skills {
+    @apply block;
+  }
+  .skillList {
+    @apply hidden;
+  }
+  .skillNav .mobileSkills {
+    @apply block;
+    @apply [width:100%];
+    @apply [margin:0];
+  }
+  :where(.app-shell) .grid .planner .pace {
+    order: 0 !important;
+  }
+  :where(.app-shell) .grid .planner .pace.weekly {
+    order: -1 !important;
+  }
+}
+@media (max-width: 560px) {
+  .confidence span {
+    @apply [font-size:12px];
+    @apply [line-height:1.15];
+  }
+  .journalBody .flex {
+    @apply flex-wrap;
+  }
+  .journalBody .grow {
+    @apply [flex-basis:50%];
+  }
+  .paths button {
+    @apply [font-size:13px];
+    @apply [padding:9px_3px];
+  }
+  .paths svg {
+    @apply hidden;
+  }
+  .selfChecks {
+    @apply [padding:12px];
+  }
+  .selfChecks .flex {
+    @apply flex-nowrap;
+  }
+  .selfChecks .flex small {
+    @apply [flex-shrink:0];
+  }
+  .pace .outline {
+    @apply [font-size:13px];
+    @apply [padding:9px];
+  }
+  .bonusInfo[open] .criteria {
+    @apply [padding:10px];
+  }
+  .planner .row:has(.bonusInfo[open]) {
+    @apply flex;
+    @apply flex-wrap;
+    @apply items-start;
+  }
+  .planner .row:has(.bonusInfo[open]) .grow {
+    @apply [min-width:80%];
+  }
+}
+.journalBody article summary {
+  @apply [font-size:0.82rem];
+  @apply cursor-pointer;
+  @apply [margin-top:9px];
+}
+.journalBody article details p {
+  @apply [font-size:0.84rem];
+  @apply [margin:5px_0];
+}

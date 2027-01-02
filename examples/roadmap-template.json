@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "title": "Digital illustration",
+  "months": [
+    {
+      "title": "Drawing fundamentals",
+      "phase": "Foundations",
+      "milestones": [
+        "Draw a still life from observation"
+      ],
+      "weeklyTasks": [
+        {
+          "title": "Practice gesture drawing",
+          "day": 0,
+          "minutes": 45,
+          "category": "Personal"
+        },
+        {
+          "title": "Review sketches and write reflections",
+          "day": 5,
+          "minutes": 30,
+          "category": "Review"
+        }
+      ],
+      "requires": [],
+      "resources": [
+        {
+          "title": "Drawabox",
+          "url": "https://drawabox.com/",
+          "prompt": "Practice line confidence"
+        }
+      ]
+    },
+    {
+      "title": "Light and composition",
+      "phase": "Create",
+      "milestones": [
+        "Finish an original study using three values"
+      ],
+      "weeklyTasks": [
+        {
+          "title": "Make a value study",
+          "day": 2,
+          "minutes": 60,
+          "category": "Project"
+        }
+      ],
+      "requires": [
+        0
+      ],
+      "resources": []
+    }
+  ],
+  "goals": [
+    "Publish three finished original illustrations"
+  ],
+  "projects": [
+    {
+      "title": "Illustration portfolio",
+      "body": "Produce and critique a small original portfolio.",
+      "months": [
+        0,
+        1
+      ]
+    }
+  ],
+  "advice": [
+    {
+      "title": "Build consistency",
+      "body": "Practice a manageable amount and keep examples of your work."
+    }
+  ]
+}

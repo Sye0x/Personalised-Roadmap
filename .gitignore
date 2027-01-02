@@ -1,0 +1,16 @@
+node_modules
+dist
+*.log
+
+.env
+.env.*
+!.env.example
+.vercel/
+.DS_Store
+coverage/
+ascent-*.json
+Ascent-review-*.txt
+
+.env
+.env.*
+!.env.example
