@@ -20,6 +20,8 @@ import {
   draftKey,
 } from "../../queries/useJourneySync.js";
 import { queryClient } from "../../config/queryClient.js";
+import PasswordField from "./PasswordField.jsx";
+import { ForgotPasswordScreen, NewPasswordScreen } from "./PasswordScreens.jsx";
 import "./account.css";
 
 function download(body, name) {
@@ -32,23 +34,37 @@ function download(body, name) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-function AuthScreen({ onSignedIn, onGuest }) {
+function AuthScreen({ onSignedIn, onGuest, onForgot, notice }) {
   const [signup, setSignup] = useState(false);
   const sign = useSignIn();
+  const [error, setError] = useState("");
   return (
     <div className="account-screen">
       <section className="account-card">
         <h1>Ascent</h1>
         <p>Keep your roadmaps, resources and progress together.</p>
         <h2>{signup ? "Create an account" : "Sign in"}</h2>
+        {notice && <p role="status">{notice}</p>}
         <form
           onSubmit={async (e) => {
             e.preventDefault();
-            const fields = Object.fromEntries(new FormData(e.currentTarget));
+            const form = e.currentTarget;
+            const fields = Object.fromEntries(new FormData(form));
+            setError("");
+            if (signup && fields.password !== fields.confirmPassword)
+              return setError("Passwords do not match.");
+            if (new TextEncoder().encode(fields.password).length > 72)
+              return setError("Password must be at most 72 bytes.");
+            delete fields.confirmPassword;
             try {
               await sign.mutateAsync({ signup, ...fields });
+              form.reset();
               onSignedIn();
-            } catch {}
+            } catch (e) {
+              setError(errorText(e));
+            } finally {
+              sign.reset();
+            }
           }}
         >
           {signup && (
@@ -67,24 +83,37 @@ function AuthScreen({ onSignedIn, onGuest }) {
             Email
             <input name="email" type="email" autoComplete="email" required />
           </label>
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              autoComplete={signup ? "new-password" : "current-password"}
-              minLength={8}
-              required
+          <PasswordField
+            key={signup ? "register" : "login"}
+            autoComplete={signup ? "new-password" : "current-password"}
+          />
+          {signup && (
+            <PasswordField
+              name="confirmPassword"
+              label="Confirm password"
+              autoComplete="new-password"
             />
-          </label>
-          {sign.isError && <p role="alert">{errorText(sign.error)}</p>}
+          )}
+          {error && <p role="alert">{error}</p>}
           <button className="primary" disabled={sign.isPending}>
             {sign.isPending ? "Please wait…" : signup ? "Sign up" : "Sign in"}
           </button>
         </form>
+        {!signup && (
+          <button
+            type="button"
+            className="link"
+            disabled={sign.isPending}
+            onClick={onForgot}
+          >
+            Forgot password?
+          </button>
+        )}
         <button
           className="link"
+          disabled={sign.isPending}
           onClick={() => {
+            setError("");
             setSignup(!signup);
             sign.reset();
           }}
@@ -93,7 +122,7 @@ function AuthScreen({ onSignedIn, onGuest }) {
             ? "Already have an account? Sign in"
             : "New here? Create an account"}
         </button>
-        <button className="outline" onClick={onGuest}>
+        <button className="outline" disabled={sign.isPending} onClick={onGuest}>
           Continue without an account
         </button>
       </section>
@@ -252,7 +281,13 @@ function OpenedJourney({ user, loaded, media, page, onLeave }) {
     />
   );
 }
-function AccountWorkspace({ account, media, page, onLogout }) {
+function AccountWorkspace({
+  account,
+  media,
+  page,
+  onLogout,
+  onPasswordChanged,
+}) {
   const user = account._id;
   const list = useJourneys(user),
     create = useCreateJourney(user),
@@ -262,6 +297,7 @@ function AccountWorkspace({ account, media, page, onLogout }) {
     restore = useRestoreBackup(user);
   const [id, setId] = useState(null),
     [newJourney, setNew] = useState(false),
+    [changingPassword, setChangingPassword] = useState(false),
     [error, setError] = useState("");
   const open = async (id) => {
     setError("");
@@ -301,6 +337,14 @@ function AccountWorkspace({ account, media, page, onLogout }) {
       setError(errorText(e));
     }
   };
+  if (changingPassword)
+    return (
+      <NewPasswordScreen
+        change
+        onBack={() => setChangingPassword(false)}
+        onSuccess={onPasswordChanged}
+      />
+    );
   if (id)
     return (
       <JourneyLoader
@@ -369,6 +413,13 @@ function AccountWorkspace({ account, media, page, onLogout }) {
             Sign out
           </button>
         </div>
+        <button
+          className="outline"
+          disabled={busy}
+          onClick={() => setChangingPassword(true)}
+        >
+          Change password
+        </button>
         <button
           className="primary"
           disabled={busy}
@@ -469,7 +520,43 @@ export default function AccountGate({ media, page }) {
   const [guest, setGuest] = useState(
     () => sessionStorage.getItem("ascent-guest") === "yes",
   );
-  const account = useAccount(signed);
+  const [resetToken, setResetToken] = useState(() =>
+    new URLSearchParams(location.hash.split("?")[1] || "").get("resetToken"),
+  );
+  const [forgot, setForgot] = useState(false);
+  const [notice, setNotice] = useState("");
+  const account = useAccount(signed && resetToken === null);
+  useEffect(() => {
+    const readLink = () => {
+      const token = new URLSearchParams(location.hash.split("?")[1] || "").get(
+        "resetToken",
+      );
+      if (token !== null) {
+        setForgot(false);
+        setResetToken(token);
+      }
+    };
+    window.addEventListener("hashchange", readLink);
+    return () => window.removeEventListener("hashchange", readLink);
+  }, []);
+  // Strip the one-time token from the address bar/history once read.
+  useEffect(() => {
+    if (resetToken !== null) {
+      const url = new URL(location.href);
+      url.hash = "/";
+      history.replaceState(history.state, "", url);
+    }
+  }, [resetToken]);
+  const passwordChanged = () => {
+    setSession(null);
+    queryClient.clear();
+    sessionStorage.removeItem("ascent-guest");
+    setSigned(false);
+    setGuest(false);
+    setResetToken(null);
+    setForgot(false);
+    setNotice("Password updated. Sign in with your new password.");
+  };
   useEffect(() => {
     const expired = () => {
       queryClient.clear();
@@ -479,6 +566,22 @@ export default function AccountGate({ media, page }) {
     window.addEventListener("ascent-session-expired", expired);
     return () => window.removeEventListener("ascent-session-expired", expired);
   }, []);
+  if (resetToken !== null)
+    return (
+      <NewPasswordScreen
+        token={resetToken}
+        onBack={() => {
+          setResetToken(null);
+          setSession(null);
+          queryClient.clear();
+          setSigned(false);
+          setGuest(false);
+          setForgot(false);
+        }}
+        onSuccess={passwordChanged}
+      />
+    );
+  if (forgot) return <ForgotPasswordScreen onBack={() => setForgot(false)} />;
   if (signed) {
     if (account.isPending)
       return <div className="account-screen">Loading account…</div>;
@@ -504,6 +607,7 @@ export default function AccountGate({ media, page }) {
         account={account.data}
         media={media}
         page={page}
+        onPasswordChanged={passwordChanged}
         onLogout={() => {
           setSigned(false);
           setGuest(false);
@@ -538,6 +642,11 @@ export default function AccountGate({ media, page }) {
   }
   return (
     <AuthScreen
+      notice={notice}
+      onForgot={() => {
+        setNotice("");
+        setForgot(true);
+      }}
       onSignedIn={() => {
         sessionStorage.removeItem("ascent-guest");
         setGuest(false);

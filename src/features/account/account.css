@@ -79,3 +79,36 @@
   border: 1px solid #9996;
   border-radius: 8px;
 }
+.password-field {
+  display: grid;
+  gap: 8px;
+}
+.password-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.account-card .password-input input {
+  padding-right: 48px;
+}
+.account-card .password-eye {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink, #253445);
+  cursor: pointer;
+}
+.account-card .password-eye:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}

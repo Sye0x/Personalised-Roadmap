@@ -7,6 +7,7 @@ export function useAccount(enabled) {
 }
 export function useSignIn() {
   return useMutation({
+    gcTime: 0,
     mutationFn: ({ signup, ...body }) =>
       signup ? auth.register(body) : auth.login(body),
     onSuccess: (session) => {
@@ -25,3 +26,9 @@ export function useSignOut() {
     },
   });
 }
+export const useForgotPassword = () =>
+  useMutation({ mutationFn: auth.forgotPassword, gcTime: 0 });
+export const useResetPassword = () =>
+  useMutation({ mutationFn: auth.resetPassword, gcTime: 0 });
+export const useChangePassword = () =>
+  useMutation({ mutationFn: auth.changePassword, gcTime: 0 });
